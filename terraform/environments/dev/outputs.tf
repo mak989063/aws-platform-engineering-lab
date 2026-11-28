@@ -7,3 +7,13 @@ output "environment" {
   description = "Current environment"
   value       = var.environment
 }
+
+output "vpc_id" {
+  description = "ID of the development VPC"
+  value       = module.networking.vpc_id
+}
+
+output "subnet_ids" {
+  description = "Subnet IDs in the development VPC"
+  value       = module.networking.subnet_ids
+}
