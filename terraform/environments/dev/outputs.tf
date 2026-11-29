@@ -17,3 +17,8 @@ output "subnet_ids" {
   description = "Subnet IDs in the development VPC"
   value       = module.networking.subnet_ids
 }
+
+output "internet_gateway_id" {
+  description = "ID of the development Internet Gateway"
+  value       = module.networking.internet_gateway_id
+}
