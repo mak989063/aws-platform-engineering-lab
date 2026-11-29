@@ -22,3 +22,8 @@ output "internet_gateway_id" {
   description = "ID of the development Internet Gateway"
   value       = module.networking.internet_gateway_id
 }
+
+output "public_route_table_id" {
+  description = "ID of the development public route table"
+  value       = module.networking.public_route_table_id
+}

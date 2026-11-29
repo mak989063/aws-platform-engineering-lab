@@ -21,4 +21,3 @@ variable "subnets" {
     az   = string
   }))
 }
-

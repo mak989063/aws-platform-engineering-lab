@@ -27,3 +27,28 @@ resource "aws_internet_gateway" "this" {
     Name = "${var.project_name}-${var.environment}-igw"
   }
 }
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.this.id
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-public-rt"
+  }
+}
+
+resource "aws_route" "public_internet" {
+  route_table_id         = aws_route_table.public.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.this.id
+}
+
+resource "aws_route_table_association" "public" {
+  for_each = {
+    for name, subnet in var.subnets :
+    name => subnet
+    if startswith(name, "public-")
+  }
+
+  subnet_id      = aws_subnet.this[each.key].id
+  route_table_id = aws_route_table.public.id
+}
