@@ -476,7 +476,21 @@ The networking module will evolve incrementally.
 | VPC endpoints | Deferred |
 | NAT Gateway | Deferred due to cost |
 
-## 12. Contributing and learning
+## 12. Architecture Decision: Network Segmentation
+
+The networking module uses separate route tables to isolate public, application and database subnet routing policies.
+
+- **Public subnets:** Route internet-bound traffic through the Internet Gateway.
+- **Private application subnets:** Use local VPC routing only.
+- **Private database subnets:** Use local VPC routing only.
+
+This design provides independent routing boundaries for different workload tiers while retaining internal VPC connectivity.
+
+Security Groups will provide workload-level traffic controls as part of the next security implementation phase.
+
+NAT Gateway provisioning is deferred to avoid unnecessary recurring infrastructure costs in the development environment.
+
+## 13. Contributing and learning
 
 This repository is a hands-on learning project.
 
