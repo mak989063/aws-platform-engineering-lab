@@ -52,3 +52,43 @@ resource "aws_route_table_association" "public" {
   subnet_id      = aws_subnet.this[each.key].id
   route_table_id = aws_route_table.public.id
 }
+
+resource "aws_route_table" "private_app" {
+  vpc_id = aws_vpc.this.id
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-private-app-rt"
+  }
+}
+
+resource "aws_route_table" "private_db" {
+  vpc_id = aws_vpc.this.id
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-private-db-rt"
+  }
+}
+
+resource "aws_route_table_association" "private_app" {
+  for_each = {
+    for name, subnet in var.subnets :
+    name => subnet
+    if startswith(name, "private-app")
+  }
+
+  subnet_id      = aws_subnet.this[each.key].id
+  route_table_id = aws_route_table.private_app.id
+
+}
+
+resource "aws_route_table_association" "private_db" {
+  for_each = {
+    for name, subnet in var.subnets :
+    name => subnet
+    if startswith(name, "private-db")
+  }
+
+  subnet_id      = aws_subnet.this[each.key].id
+  route_table_id = aws_route_table.private_db.id
+
+}

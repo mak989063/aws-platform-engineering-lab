@@ -27,3 +27,13 @@ output "public_route_table_id" {
   description = "ID of the development public route table"
   value       = module.networking.public_route_table_id
 }
+
+output "private_app_route_table_id" {
+  description = "ID of the private app route table"
+  value       = module.networking.private_app_route_table_id
+}
+
+output "private_db_route_table_id" {
+  description = "ID of the private db route table"
+  value       = module.networking.private_db_route_table_id
+}
